@@ -1,9 +1,5 @@
 import { expect, test } from 'vitest'
-import { nadir, MOTIVATIONAL_PHRASES } from '../src'
-
-const EMOJIS = [
-  '🌸', '🌺'
-];
+import { nadir } from '../src'
 
 
 test('format', () => {
@@ -46,6 +42,10 @@ test('custom sources', () => {
 })
 
 test('isMonoBouquet', () => {
+  const EMOJIS = [
+    '🌸', '🌺'
+  ];
+  
   const emoji = nadir({ 
     minEmoji: 1,
     maxEmoji: 1,
@@ -60,10 +60,14 @@ test('isMonoBouquet', () => {
 })
 
 test('minEmoji and maxEmoji', () => {
+  const EMOJIS = [
+    '🌸',
+  ];
+  
   const emoji = nadir({ 
     minEmoji: 2,
     maxEmoji: 8,
-    source: { emojis: [EMOJIS[0]] },
+    source: { emojis: EMOJIS },
     format(emoji) {
       return emoji;
     },
@@ -77,7 +81,7 @@ test('minEmoji and maxEmoji', () => {
     },
   });
 
-  expect(emoji).length.greaterThanOrEqual(2 * EMOJIS[0].length).lessThanOrEqual(8 * EMOJIS[0].length)
+  expect(emoji).length.greaterThanOrEqual(2 * EMOJIS[0].length).lessThanOrEqual(8 * EMOJIS[0].length);
   expect(zeroEmoji).lengthOf(0);
   expect(() => nadir({ minEmoji: 10, maxEmoji: 4})).toThrowError('`maxEmoji` should be more or equal to `minEmoji`');
   expect(() => nadir({ minEmoji: -1, maxEmoji: 0})).toThrowError('`maxEmoji` and `minEmoji` should be more or equal to 0');
