@@ -15,12 +15,14 @@ import nadir from 'nadir-js'
 
 const motivationPhrase = nadir();
 
-console.log(motivationPhrase);
+console.log(motivationPhrase); // 🌸🌺🌻...
 ```
 
 ## Roadmap
 
 - [ ] Write documentation
+- [ ] Stop using `Math.random`
+- [ ] Break everything in `1.0.0`
 - [ ] Multi-language Support
     - [X] Russian
     - [ ] English
